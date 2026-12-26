@@ -1,0 +1,8 @@
+/target
+.env
+.idea/
+.DS_Store
+*.db
+*.db-shm
+*.db-wal
+*.sqlite

@@ -1,0 +1,17 @@
+services:
+  sol-smart-tracker:
+    build: .
+    container_name: sol-smart-tracker
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    command:
+      - watch
+      - --address
+      - ${WATCH_ADDRESS:-JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4}
+      - --dry-run-sol
+      - ${DRY_RUN_SOL:-0.05}
+      - --slippage-bps
+      - ${SLIPPAGE_BPS:-100}

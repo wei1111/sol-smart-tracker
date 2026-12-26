@@ -1,0 +1,21 @@
+[package]
+name = "sol-smart-tracker"
+version = "0.1.0"
+edition = "2021"
+description = "Lightweight Solana off-chain Rust tracker & swap simulator: PDA/KV inspection, ALT/CPI Swap parser, real-time WS watcher, Mint risk checks, Jito tip floor, and Jupiter dry-run"
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+bs58 = "0.5"
+clap = { version = "4", features = ["derive", "env"] }
+curve25519-dalek = "4"
+ed25519-dalek = "2"
+futures-util = "0.3"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "signal"] }
+tokio-tungstenite = { version = "0.26", features = ["rustls-tls-webpki-roots"] }
